@@ -1,0 +1,21 @@
+# Analyse de données + dashboard
+pandas
+numpy
+openpyxl
+matplotlib
+networkx
+streamlit
+
+# Agents LangChain (v1) + orchestration
+langchain>=1.0
+langchain-core>=1.0
+langgraph>=1.0
+python-dotenv
+
+# Backend LLM par défaut (gratuit). Décommenter selon le provider choisi.
+langchain-mistralai
+langchain-groq          # secours
+# langchain-google-genai
+# langchain-ollama
+# langchain-openai
+# langchain-anthropic

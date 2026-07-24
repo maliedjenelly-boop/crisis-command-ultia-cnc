@@ -1,0 +1,11 @@
+# Thème global du dashboard « Crisis Command »
+[theme]
+base = "light"
+primaryColor = "#5A40C8"
+backgroundColor = "#F7F7FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#211C4F"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false

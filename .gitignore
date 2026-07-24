@@ -1,0 +1,31 @@
+# === SECRETS — NE JAMAIS COMMITTER ===
+.env
+*.key
+
+# === Données (fournies, volumineuses, données personnelles) ===
+Dataset/
+data_clean.xlsx
+_data_raw_copy.xlsx
+_*.xlsx
+
+# === Sorties générées (régénérables via les scripts) ===
+outputs/
+
+# === Documents fournis / captures privées (non redistribuables) ===
+Datathon_mastere.pdf
+WhatsApp*
+*.jpeg
+*.jpg
+
+# === Python ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# === OS / éditeurs ===
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
