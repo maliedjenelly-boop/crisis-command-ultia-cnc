@@ -26,8 +26,10 @@ def setup_utf8():
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RAW_DATA_PATH = os.path.join(BASE_DIR, "Dataset", "Dataset", "data.xlsx")
 CLEAN_DATA_PATH = os.path.join(BASE_DIR, "data_clean.xlsx")
-# Le toolkit utilise le fichier nettoyé s'il existe, sinon l'original.
-DATA_PATH = CLEAN_DATA_PATH if os.path.exists(CLEAN_DATA_PATH) else RAW_DATA_PATH
+SAMPLE_DATA_PATH = os.path.join(BASE_DIR, "sample_data", "data_sample.xlsx")
+# Priorité : fichier nettoyé > original brut > échantillon anonymisé (démo/clone).
+DATA_PATH = next((p for p in (CLEAN_DATA_PATH, RAW_DATA_PATH, SAMPLE_DATA_PATH)
+                  if os.path.exists(p)), CLEAN_DATA_PATH)
 OUT_DIR = os.path.join(BASE_DIR, "outputs")
 os.makedirs(OUT_DIR, exist_ok=True)
 

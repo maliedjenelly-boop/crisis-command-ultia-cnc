@@ -72,9 +72,15 @@ crise/entreprise, il suffit d'adapter **3 lignes** dans `corpus_io.py`
 
 ## 📁 Données
 
-Le corpus (données X fournies) n'est **pas** versionné (confidentialité + taille).
-Placez `data.xlsx` dans `Dataset/Dataset/`. Le fichier `.env` (clé API) est
-volontairement exclu du dépôt.
+Le corpus réel (données X fournies) n'est **pas** versionné : confidentialité
+(données personnelles) + taille. Le fichier `.env` (clé API) est aussi exclu.
+
+À la place, le dépôt inclut un **échantillon anonymisé** —
+`sample_data/data_sample.xlsx` (2000 messages ; pseudos, @mentions, URLs et IDs
+masqués en `user_XXXX` ; généré par `make_sample.py`). Le projet l'utilise
+**automatiquement en fallback** : le dashboard **tourne dès le clone**, sans
+donnée réelle. Pour l'analyse complète, placez le vrai `data.xlsx` dans
+`Dataset/Dataset/` — il est prioritaire sur l'échantillon.
 
 ---
 
