@@ -18,6 +18,13 @@ st.set_page_config(page_title="Crisis Command — Ultia × CNC",
                    page_icon="🛡️", layout="wide")
 ui.inject()
 
+# Streamlit Cloud : exposer les secrets comme variables d'env (clé Mistral).
+try:
+    for _k, _v in st.secrets.items():
+        os.environ.setdefault(_k, str(_v))
+except Exception:
+    pass
+
 
 @st.cache_resource
 def get_df():

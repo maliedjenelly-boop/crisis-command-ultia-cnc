@@ -70,8 +70,15 @@ def norm(t):
 
 
 def main():
-    df = pd.read_excel(SRC).sample(N, random_state=42).reset_index(drop=True)
-    df = df[[c for c in BASE_COLS if c in df.columns]].copy()  # que les colonnes de base
+    full = pd.read_excel(SRC)
+    # Échantillon STRATIFIÉ par jour : préserve la forme de la crise (le pic).
+    full["_d"] = pd.to_datetime(full["Date"], errors="coerce").dt.date
+    frac = min(1.0, N / max(len(full), 1))
+    df = (full.groupby("_d", group_keys=False)
+          .apply(lambda g: g.sample(n=max(1, round(len(g) * frac)),
+                                    random_state=42))
+          .reset_index(drop=True))
+    df = df[[c for c in BASE_COLS if c in df.columns]].copy()  # colonnes de base
 
     df["Author"] = df["Author"].apply(pseudo)
     df["X Reply to"] = df["X Reply to"].apply(

@@ -45,23 +45,28 @@ def chart_timeline(df, tl):
     days = pd.to_datetime(tl["day"])
     ax.bar(days, tl["volume"], color=PURPLE, width=0.85)
     _clean(ax)
-    ax.set_ylim(0, 9300)
+    top = max(float(tl["volume"].max()) * 1.35, 10)   # échelle dynamique
+    ax.set_ylim(0, top)
     ax.set_title("Propagation — volume de messages par jour", pad=18)
     ax.set_ylabel("messages / jour")
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d/%m"))
 
     def vol(d):
-        return int(tl.loc[tl["day"].astype(str) == d, "volume"].iloc[0])
+        m = tl.loc[tl["day"].astype(str) == d, "volume"]
+        return float(m.iloc[0]) if len(m) else None   # None si jour absent
 
-    # (jour ciblé, texte, couleur, position du texte)
+    # (jour ciblé, texte, couleur, x-texte, fraction de l'échelle Y)
     notes = [
-        ("2026-03-25", "Alerte précoce\n(42% négatif)", AMBER, ("2026-03-21", 2600)),
-        ("2026-03-26", "Étincelle +\ncommuniqué CNC", CORAL, ("2026-03-22", 8400)),
-        ("2026-03-27", "Pic : 7 303 msgs/j", NEG, ("2026-03-31", 8500)),
+        ("2026-03-25", "Alerte précoce", AMBER, "2026-03-21", 0.30),
+        ("2026-03-26", "Étincelle +\ncommuniqué CNC", CORAL, "2026-03-22", 0.92),
+        ("2026-03-27", "Pic de volume", NEG, "2026-03-31", 0.92),
     ]
-    for d, txt, col, (tx, ty) in notes:
-        x = pd.to_datetime(d)
-        ax.annotate(txt, (x, vol(d)), xytext=(pd.to_datetime(tx), ty),
+    for d, txt, col, tx, frac in notes:
+        v = vol(d)
+        if v is None:                                  # jour absent -> on saute
+            continue
+        ax.annotate(txt, (pd.to_datetime(d), v),
+                    xytext=(pd.to_datetime(tx), top * frac),
                     ha="center", fontsize=9, color=col, fontweight="bold",
                     arrowprops=dict(arrowstyle="->", color=col, lw=1.2))
     return _save(fig, "01_timeline_volume.png")
